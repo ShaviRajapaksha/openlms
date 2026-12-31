@@ -1,11 +1,14 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using OpenLms.Application.Interfaces;
 
 namespace OpenLms.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public class HealthController : ControllerBase
+public class HealthController(IAppDbContext db) : ControllerBase
 {
     [HttpGet]
-    public IActionResult Get() => Ok(new { status = "OpenLMS API is running" });
+    public async Task<IActionResult> Get() =>
+        Ok(new { status = "OK", courses = await db.Courses.CountAsync() });
 }
