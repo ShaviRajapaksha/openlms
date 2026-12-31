@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/OpenLms.Api/OpenLms.Api.csproj" />
+    <Project Path="src/OpenLms.Application/OpenLms.Application.csproj" />
+    <Project Path="src/OpenLms.Domain/OpenLms.Domain.csproj" />
+    <Project Path="src/OpenLms.Infrastructure/OpenLms.Infrastructure.csproj" />
+  </Folder>
+</Solution>
