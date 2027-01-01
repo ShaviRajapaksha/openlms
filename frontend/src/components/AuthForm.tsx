@@ -30,7 +30,7 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
         {state.error && <p role="alert" className="text-red-600">{state.error}</p>}
 
         <button disabled={pending}
-          className="w-full rounded bg-blue-600 p-2 text-white disabled:opacity-50">
+          className="w-full rounded bg-(--primary) p-2 text-white disabled:opacity-50">
           {pending ? "Please wait..." : isLogin ? "Log in" : "Register"}
         </button>
       </form>
