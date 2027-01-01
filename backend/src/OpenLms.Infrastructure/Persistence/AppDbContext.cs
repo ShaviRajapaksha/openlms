@@ -11,7 +11,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
     public DbSet<Course> Courses => Set<Course>();
     public DbSet<Lesson> Lessons => Set<Lesson>();
     public DbSet<Enrollment> Enrollments => Set<Enrollment>();
-
+    public DbSet<SiteSettings> SiteSettings => Set<SiteSettings>();
     protected override void OnModelCreating(ModelBuilder builder)
     {
         builder.Entity<User>(e =>
