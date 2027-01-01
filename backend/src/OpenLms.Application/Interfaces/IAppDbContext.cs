@@ -9,5 +9,6 @@ public interface IAppDbContext
     DbSet<Course> Courses { get; }
     DbSet<Lesson> Lessons { get; }
     DbSet<Enrollment> Enrollments { get; }
+    DbSet<SiteSettings> SiteSettings { get; }
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
 }
