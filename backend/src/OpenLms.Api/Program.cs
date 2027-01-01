@@ -5,6 +5,7 @@ using Microsoft.IdentityModel.Tokens;
 using OpenLms.Application.Auth;
 using OpenLms.Infrastructure;
 using OpenLms.Infrastructure.Persistence;
+using Microsoft.Extensions.FileProviders;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -46,6 +47,12 @@ builder.Services.AddRateLimiter(o =>
         }));
 });
 
+builder.Services.AddScoped<OpenLms.Application.Settings.SettingsService>();
+
+var uploadsPath = Path.Combine(builder.Environment.ContentRootPath, "uploads");
+Directory.CreateDirectory(uploadsPath);
+builder.Configuration["Storage:Path"] = uploadsPath;
+
 var app = builder.Build();
 
 await DbSeeder.SeedAdminAsync(app.Services);
@@ -56,6 +63,12 @@ else
     app.UseHttpsRedirection();
 
 app.UseRateLimiter();
+app.UseStaticFiles(new StaticFileOptions
+{
+    FileProvider = new PhysicalFileProvider(uploadsPath),
+    RequestPath = "/uploads",
+    OnPrepareResponse = c => c.Context.Response.Headers.XContentTypeOptions = "nosniff"
+});
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
