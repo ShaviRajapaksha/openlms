@@ -18,6 +18,7 @@ public static class DependencyInjection
         services.AddScoped<IAppDbContext>(sp => sp.GetRequiredService<AppDbContext>());
         services.AddSingleton<IPasswordService, PasswordService>();
         services.AddSingleton<ITokenService, TokenService>();
+        services.AddSingleton<IFileStorage, Storage.LocalFileStorage>();
         return services;
     }
 }
