@@ -3,6 +3,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using OpenLms.Application.Interfaces;
 using OpenLms.Infrastructure.Persistence;
+using OpenLms.Infrastructure.Security;
 
 namespace OpenLms.Infrastructure;
 
@@ -15,7 +16,8 @@ public static class DependencyInjection
             o.UseNpgsql(config.GetConnectionString("Default")));
 
         services.AddScoped<IAppDbContext>(sp => sp.GetRequiredService<AppDbContext>());
-
+        services.AddSingleton<IPasswordService, PasswordService>();
+        services.AddSingleton<ITokenService, TokenService>();
         return services;
     }
 }
